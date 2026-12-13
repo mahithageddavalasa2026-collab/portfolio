@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geddavalasa Mahitha | Software Engineering & AI Researcher</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-indigo-600 selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5 bg-slate-900 dark:bg-indigo-600 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700/60 dark:border-indigo-400/40">
+    <i class="fa-solid fa-circle-check text-emerald-400 dark:text-white"></i>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Monogram -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center text-sm shadow-sm group-hover:bg-indigo-700 transition">GM</span>
+        <span class="font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">Geddavalasa Mahitha</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">About</a>
+        <a href="#publications" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Research</a>
+        <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Projects</a>
+        <a href="#skills" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Skills</a>
+        <a href="#credentials" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Certifications</a>
+        <a href="#leadership" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Leadership</a>
+      </nav>
+
+      <!-- Actions: Theme Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" aria-label="Toggle Dark or Light Mode" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+        </button>
+        <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          <i class="fa-solid fa-bars text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-3 pb-5 space-y-2">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+      <a href="#publications" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Research</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Skills</a>
+      <a href="#credentials" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Certifications</a>
+      <a href="#leadership" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Leadership</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- 1. HERO SECTION -->
+    <section class="py-12 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Left Column: Intro & CTAs -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Amaravati, India • 2023 – 2028</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+            Geddavalasa Mahitha
+          </h1>
+
+          <p class="text-lg sm:text-xl font-semibold text-indigo-600 dark:text-indigo-400">
+            Integrated M.Tech in Software Engineering | VIT-AP (9.22 CGPA)
+          </p>
+
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+            Building reliable software systems, computer vision pipelines, and retrieval-augmented generation tools while authoring research in graph-based blockchain fraud detection and distributed system testing.
+          </p>
+
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+            Building reliable software systems, computer vision pipelines, and retrieval-augmented generation tools while authoring peer-accessible research in graph-based blockchain fraud detection and distributed system testing.
+          </p>
+
+          <!-- Contact Metadata Pills -->
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 pt-1">
+            <span class="inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-location-dot text-indigo-500"></i> Amaravati, India
+            </span>
+            <button onclick="copyText('+91-6305312873', 'Phone number copied!')" class="inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+              <i class="fa-solid fa-phone text-indigo-500"></i> +91-6305312873
+            </button>
+            <button onclick="copyText('mahithageddavalasa2026@gmail.com', 'Email address copied!')" class="inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+              <i class="fa-solid fa-envelope text-indigo-500"></i> mahithageddavalasa2026@gmail.com
+            </button>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#projects" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition inline-flex items-center gap-2">
+              <i class="fa-solid fa-code"></i> View Projects
+            </a>
+            <a href="#publications" class="px-5 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 text-sm font-semibold transition inline-flex items-center gap-2">
+              <i class="fa-solid fa-book-open text-indigo-600 dark:text-indigo-400"></i> Research Papers
+            </a>
+            <a href="https://github.com/mahithageddavalasa2026-collab" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="p-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 transition">
+              <i class="fa-brands fa-github text-lg"></i>
+            </a>
+            <a href="https://linkedin.com/in/mahitha-geddavalasa" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="p-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 transition">
+              <i class="fa-brands fa-linkedin-in text-lg"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Quick Stats Bento Grid -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3.5 sm:gap-4">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-600 transition">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">9.22 <span class="text-sm font-medium text-slate-500">/ 10</span></div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">CGPA in Integrated M.Tech at VIT-AP</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-600 transition">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">2 <span class="text-sm font-medium text-slate-500">Sole Author</span></div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Research Square Preprints (2026)</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-600 transition">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">3 <span class="text-sm font-medium text-slate-500">Systems</span></div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">End-to-End Software &amp; AI Projects</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-600 transition">
+            <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">2,000+</div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Students Impacted as CSI VIT-AP Lead</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT & EDUCATION TIMELINE -->
+    <section id="about" class="py-12 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <!-- About Bio -->
+        <div class="lg:col-span-5 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">About Me</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Software Engineering, Research &amp; Quality</h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            I am pursuing an Integrated M.Tech in Software Engineering at <strong class="font-semibold text-slate-800 dark:text-slate-100">Vellore Institute of Technology (VIT-AP)</strong>, maintaining a <strong class="font-semibold text-slate-800 dark:text-slate-100">9.22 / 10.0 CGPA</strong>. My academic focus bridges core computer science fundamentals with applied artificial intelligence and software verification.
+          </p>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            On the research side, I have authored two preprints on Research Square exploring <strong class="font-semibold text-slate-800 dark:text-slate-100">Graph Neural Networks for blockchain fraud detection</strong> and <strong class="font-semibold text-slate-800 dark:text-slate-100">distributed system testing techniques</strong>. In parallel, I design and manually validate computer vision and Retrieval-Augmented Generation (RAG) applications deployed with Gradio.
+          </p>
+        </div>
+
+        <!-- Education Timeline -->
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Academic Background</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Education Timeline</h2>
+
+          <div class="relative pl-6 border-l-2 border-indigo-200 dark:border-indigo-900 space-y-6 pt-2">
+            <!-- VIT-AP -->
+            <div class="relative bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+              <span class="absolute -left-[31px] top-6 w-3.5 h-3.5 rounded-full bg-indigo-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Vellore Institute of Technology (VIT-AP)</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">2023 – 2028</span>
+              </div>
+              <p class="text-sm font-medium text-slate-700 dark:text-slate-300 mt-1">
+                Integrated M.Tech in Software Engineering • <span class="text-emerald-600 dark:text-emerald-400 font-semibold">CGPA: 9.22 / 10.0</span>
+              </p>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+                <strong class="text-slate-700 dark:text-slate-300">Relevant Coursework:</strong> Data Structures &amp; Algorithms, Object-Oriented Programming (OOP), Database Management Systems (DBMS), Operating Systems, Computer Networks, Software Engineering, Software Project Management, Agile &amp; SDLC.
+              </p>
+            </div>
+
+            <!-- Sri Chaitanya Junior College -->
+            <div class="relative bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+              <span class="absolute -left-[31px] top-6 w-3.5 h-3.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">Sri Chaitanya Junior College</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">2020 – 2022</span>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                Higher Secondary Education (MPC) • <span class="font-semibold text-slate-800 dark:text-slate-200">GPA: 8.33 / 10.0</span>
+              </p>
+            </div>
+
+            <!-- Sri Chaitanya High School -->
+            <div class="relative bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+              <span class="absolute -left-[31px] top-6 w-3.5 h-3.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">Sri Chaitanya High School</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">2019 – 2020</span>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                Secondary School Certificate (SSC) • <span class="font-semibold text-emerald-600 dark:text-emerald-400">GPA: 10.0 / 10.0</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RESEARCH PUBLICATIONS -->
+    <section id="publications" class="py-12 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="space-y-2 mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Scholarly Work</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Research Publications</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">Sole-author preprints published on Research Square (2026) with verifiable DOIs.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Paper 1 -->
+        <article class="flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-600 transition">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Research Square Preprint • 2026</span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Sole Author</span>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+              Graph Analytics for Blockchain Fraud Detection: A Comprehensive Review
+            </h3>
+
+            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+              <li>Introduced the <strong class="text-slate-800 dark:text-slate-100">GraphGuard Framework</strong> using <strong class="text-slate-800 dark:text-slate-100">Graph Neural Networks (GNNs)</strong> to identify fraudulent patterns in high-throughput decentralized ledgers.</li>
+              <li>Synthesized research on <strong class="text-slate-800 dark:text-slate-100">graph-based blockchain security and fraud detection</strong>, providing a structured taxonomy of fraud detection mechanisms.</li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://doi.org/10.21203/rs.3.rs-9369116/v1" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> DOI: 10.21203/rs.3.rs-9369116/v1
+            </a>
+            <button onclick="copyText('10.21203/rs.3.rs-9369116/v1', 'DOI 10.21203/rs.3.rs-9369116/v1 copied!')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 transition inline-flex items-center gap-1.5">
+              <i class="fa-regular fa-copy"></i> Copy DOI
+            </button>
+          </div>
+        </article>
+
+        <!-- Paper 2 -->
+        <article class="flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-600 transition">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Research Square Preprint • 2026</span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Sole Author</span>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+              A Survey on Distributed System Testing Techniques
+            </h3>
+
+            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+              <li>Evaluated <strong class="text-slate-800 dark:text-slate-100">fault-injection methodologies</strong> and <strong class="text-slate-800 dark:text-slate-100">formal verification techniques</strong> for ensuring consistency and reliability in large-scale distributed architectures.</li>
+              <li>Reviewed distributed system testing approaches and analyzed techniques for identifying faults and verifying system behavior.</li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://doi.org/10.21203/rs.3.rs-9363724/v1" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> DOI: 10.21203/rs.3.rs-9363724/v1
+            </a>
+            <button onclick="copyText('10.21203/rs.3.rs-9363724/v1', 'DOI 10.21203/rs.3.rs-9363724/v1 copied!')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 transition inline-flex items-center gap-1.5">
+              <i class="fa-regular fa-copy"></i> Copy DOI
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. TECHNICAL PROJECTS -->
+    <section id="projects" class="py-12 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Engineering Portfolio</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Technical Projects</h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">Filter by domain to explore computer vision, RAG pipelines, and manually verified systems.</p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="project-filters" class="flex flex-wrap gap-2">
+          <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition">
+            All
+          </button>
+          <button data-filter="cv" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition">
+            Computer Vision
+          </button>
+          <button data-filter="rag" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition">
+            RAG / NLP
+          </button>
+          <button data-filter="qa" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition">
+            Software &amp; QA
+          </button>
+        </div>
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Project 1 -->
+        <article data-categories="cv qa" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-600 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">2025 • Deployed</span>
+              <i class="fa-solid fa-traffic-light text-indigo-500"></i>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+              Smart Helmet Violation &amp; Challan Detection System
+            </h3>
+
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 list-disc pl-4 leading-relaxed">
+              <li>Two-stage computer vision pipeline combining a YOLOv8 Nano helmet classifier with a YOLOv8 license plate detector to identify traffic violations in real time.</li>
+              <li>EasyOCR (CRAFT + ResNet-BiLSTM) with a regex and spatial layout parser to extract single- and two-line Indian registration plates across all 38 state/UT codes.</li>
+              <li>Automated e-challan rule engine enforcing Section 129 of the Motor Vehicles Act (INR 1,000 fine vs. INR 0 clearance), verified via manual functional and boundary testing, deployed on Hugging Face Spaces.</li>
+            </ul>
+          </div>
+
+          <div class="mt-6 space-y-4">
+            <!-- Tags -->
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">Python</span>
+              <span class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">PyTorch</span>
+              <span class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">YOLOv8</span>
+              <span class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">EasyOCR</span>
+              <span class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">OpenCV</span>
+              <span class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">Gradio</span>
+              <span class="px-2 py-0.5 text-xs rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-medium">Manual Testing</span>
+            </div>
+
+            <!-- Links -->
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-3">
+              <a href="https://github.com/mahithageddavalasa2026-collab/helmet-violation-detection" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100 transition inline-flex items-center justify-center gap-1.5">
+                <i class="fa-brands fa-github"></i> GitHub
+              </a>
+              <a href="https://huggingface.co/spaces/mahi-project/video" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white transition inline-flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article data-categories="cv qa" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-600 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">2025 • Deployed</span>
+              <i class="fa-solid fa-film text-indigo-500"></i>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+              Multimodal Video Description &amp; Scene Understanding Generator
+            </h3>
+
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 list-disc pl-4 leading-relaxed">
+              <li>Video summarization pipeline using OpenCV keyframe extraction and similarity filtering to skip duplicate frames before model inference.</li>
+              <li>Combined Ultralytics YOLOv8n object detection with Salesforce BLIP image captioning to generate clear scene descriptions.</li>
+              <li>3-layer duplicate-caption filter (fuzzy matching, word overlap, and subset checks) verified via manual testing and deployed with a Gradio UI.</li>
+            </ul>
+          </div>
+
+          <div class="mt-6 space-y-4">
+            <!-- Tags -->
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">Python</span>
+              <span class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">PyTorch</span>
+              <span class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">YOLOv8n</span>
+              <span class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">BLIP</span>
+              <span class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">OpenCV</span>
+              <span class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">Gradio</span>
+              <span class="px-2 py-0.5 text-xs rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-medium">Manual Testing</span>
+            </div>
+
+            <!-- Links -->
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-3">
+              <a href="https://github.com/mahithageddavalasa2026-collab/video-description-generator" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100 transition inline-flex items-center justify-center gap-1.5">
+                <i class="fa-brands fa-github"></i> GitHub
+              </a>
+              <a href="https://huggingface.co/spaces/mahi-project/video-description-generator" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white transition inline-flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article data-categories="rag qa" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-600 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300">2026 – Present</span>
+              <i class="fa-solid fa-magnifying-glass-chart text-indigo-500"></i>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+              Document Search &amp; Knowledge Assistant (RAG)
+            </h3>
+
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 list-disc pl-4 leading-relaxed">
+              <li>Retrieval-Augmented Generation (RAG) system in Python for question answering across multi-format PDF documents.</li>
+              <li>Text chunking, vector embeddings (<code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">all-MiniLM-L6-v2</code>), and local similarity search with FAISS to retrieve accurate context and reduce incorrect model answers.</li>
+              <li>Prompt templates with page-level source citations and an interactive Gradio web interface.</li>
+            </ul>
+          </div>
+
+          <div class="mt-6 space-y-4">
+            <!-- Tags -->
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">Python</span>
+              <span class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">LangChain</span>
+              <span class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">FAISS</span>
+              <span class="px-2 py-0.5 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">Gradio</span>
+            </div>
+
+            <!-- Status Footer -->
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <span class="inline-flex items-center gap-1.5 font-medium">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span> Active Development
+              </span>
+              <a href="https://github.com/mahithageddavalasa2026-collab" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold inline-flex items-center gap-1">
+                GitHub Profile <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. TECHNICAL SKILLS -->
+    <section id="skills" class="py-12 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="space-y-2 mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Capabilities</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Technical Skills</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">Core languages, engineering methodologies, AI frameworks, databases, and QA tools.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Skill Category 1 -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-3.5">
+            <span class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-sm">
+              <i class="fa-solid fa-terminal"></i>
+            </span>
+            <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Programming Languages</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Java</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">C++</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Python</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">C</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">SQL</span>
+          </div>
+        </div>
+
+        <!-- Skill Category 2 -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-3.5">
+            <span class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm">
+              <i class="fa-solid fa-sitemap"></i>
+            </span>
+            <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Core Computer Science &amp; Process</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Data Structures &amp; Algorithms</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Object-Oriented Programming (OOP)</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">DBMS</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Operating Systems</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Computer Networks</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Software Engineering</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">SDLC</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Agile</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Software Project Management</span>
+          </div>
+        </div>
+
+        <!-- Skill Category 3 -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-3.5">
+            <span class="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center text-sm">
+              <i class="fa-solid fa-brain"></i>
+            </span>
+            <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">AI, ML &amp; Computer Vision</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">PyTorch</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Ultralytics YOLOv8</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Hugging Face Transformers (BLIP)</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">EasyOCR</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">OpenCV</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Retrieval-Augmented Generation (RAG)</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Agentic AI</span>
+          </div>
+        </div>
+
+        <!-- Skill Category 4 -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-3.5">
+            <span class="w-8 h-8 rounded-lg bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center text-sm">
+              <i class="fa-solid fa-database"></i>
+            </span>
+            <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Web, Databases &amp; Cloud</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Gradio</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">HTML5</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">CSS3</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">JavaScript</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">MySQL</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">MongoDB</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">FAISS</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">AWS (EC2, S3, IAM)</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Salesforce (Agentforce)</span>
+          </div>
+        </div>
+
+        <!-- Skill Category 5 -->
+        <div class="md:col-span-2 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-3.5">
+            <span class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm">
+              <i class="fa-solid fa-vial-circle-check"></i>
+            </span>
+            <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Testing &amp; Developer Tools</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Manual Testing</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Git</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">GitHub</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Hugging Face Spaces</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">VS Code</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Google Colab</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Google Antigravity</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CERTIFICATIONS, LEADERSHIP & HONORS -->
+    <section id="credentials" class="py-12 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Certifications -->
+        <div class="lg:col-span-5 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Credentials</span>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Certifications</h2>
+
+          <div class="space-y-4 pt-1">
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-certificate"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Oracle Cloud Infrastructure (OCI) Certified Generative AI / Agentic AI Professional</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Oracle University • <span class="font-semibold text-slate-800 dark:text-slate-200">2026</span></p>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-cloud"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Salesforce Agentblazer Champion 2026</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Salesforce Trailhead • <span class="font-semibold text-amber-600 dark:text-amber-400">Expected 2026</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leadership & Honors -->
+        <div id="leadership" class="lg:col-span-7 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Community &amp; Recognition</span>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Leadership &amp; Honors</h2>
+
+          <div class="space-y-4 pt-1">
+            <!-- CSI Student Lead -->
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">Student Lead — Computer Society of India (CSI), VIT-AP Chapter</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">2023 – 2026</span>
+              </div>
+              <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 list-disc pl-4">
+                <li>Organized technical workshops and flagship hackathons (VTapp and Vtopia) for <strong class="text-slate-800 dark:text-slate-100">2,000+ students</strong>.</li>
+                <li>Led cross-functional student teams for event planning, technical mentoring, and execution.</li>
+              </ul>
+            </div>
+
+            <!-- Academic Excellence Award -->
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">Academic Excellence Award</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                  Awarded for maintaining a <strong class="text-slate-800 dark:text-slate-100">9.22 CGPA</strong> and ranking among top academic performers in the Integrated M.Tech Software Engineering program at VIT-AP.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. CONTACT FOOTER -->
+  <footer id="contact" class="mt-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Get In Touch</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md">
+            Open to software engineering internships, QA/testing roles, and research collaborations. Feel free to reach out via email or connect on LinkedIn and GitHub.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="mailto:mahithageddavalasa2026@gmail.com" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition inline-flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Send Email
+          </a>
+          <button onclick="copyText('mahithageddavalasa2026@gmail.com', 'Email address copied!')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-medium transition inline-flex items-center gap-2">
+            <i class="fa-regular fa-copy"></i> Copy Email
+          </button>
+          <button onclick="copyText('+91-6305312873', 'Phone number copied!')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-medium transition inline-flex items-center gap-2">
+            <i class="fa-solid fa-phone"></i> Copy Phone
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <p>&copy; 2026 Geddavalasa Mahitha • Amaravati, India</p>
+        <div class="flex items-center gap-5">
+          <a href="mailto:mahithageddavalasa2026@gmail.com" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">mahithageddavalasa2026@gmail.com</a>
+          <a href="https://github.com/mahithageddavalasa2026-collab" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition inline-flex items-center gap-1.5">
+            <i class="fa-brands fa-github"></i> GitHub
+          </a>
+          <a href="https://linkedin.com/in/mahitha-geddavalasa" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition inline-flex items-center gap-1.5">
+            <i class="fa-brands fa-linkedin"></i> LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // 1. Dark / Light Theme Toggle with System Preference Support
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        htmlEl.classList.add('dark');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+      } else {
+        htmlEl.classList.remove('dark');
+        themeIcon.classList.remove('fa-sun');
+        themeIcon.classList.add('fa-moon');
+      }
+    }
+
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    if (savedTheme) {
+      applyTheme(savedTheme);
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      applyTheme('dark');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const nextTheme = htmlEl.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      localStorage.setItem('portfolio-theme', nextTheme);
+    });
+
+    // 2. Mobile Navigation Drawer Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // 3. Interactive Project Category Filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selectedCategory = btn.getAttribute('data-filter');
+
+        // Update active button styles
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+          b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+        });
+        btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+        btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+
+        // Filter project cards
+        projectCards.forEach(card => {
+          const categories = card.getAttribute('data-categories').split(' ');
+          if (selectedCategory === 'all' || categories.includes(selectedCategory)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 4. Copy-to-Clipboard with Toast Notification (iFrame-safe)
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2600);
+    }
+
+    function copyText(text, successMessage) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.left = '-9999px';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage || 'Copied to clipboard!');
+      } catch (err) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(tempInput);
+    }
+  </script>
+</body>
+</html>
